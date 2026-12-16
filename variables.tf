@@ -41,6 +41,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.system_center_virtual_machine_manager_clouds : (
+        length(trimspace(v.location)) > 0
+      )
+    ])
+    error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.system_center_virtual_machine_manager_clouds : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -78,6 +86,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 8 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
